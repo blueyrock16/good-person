@@ -1,0 +1,226 @@
+import React, { useState } from 'react';
+import { Heart, Check, X, RotateCcw } from 'lucide-react';
+
+const questions = [
+  "Do you help others without expecting anything in return?",
+  "Have you ever donated to charity?",
+  "Do you listen when others speak to you?",
+  "Do you apologize when you're wrong?",
+  "Have you volunteered your time to help others?",
+  "Do you treat service workers with respect?",
+  "Do you pick up litter even when it's not yours?",
+  "Have you forgiven someone who hurt you?",
+  "Do you keep your promises?",
+  "Do you stand up for people who are being treated unfairly?",
+  "Have you helped a stranger in need?",
+  "Do you tell the truth even when it's difficult?",
+  "Do you respect other people's boundaries?",
+  "Have you gone out of your way to make someone's day better?",
+  "Do you take responsibility for your mistakes?",
+  "Do you show gratitude to others?",
+  "Have you helped someone learn something new?",
+  "Do you avoid gossiping about others?",
+  "Do you support your friends during tough times?",
+  "Have you donated blood or signed up as an organ donor?",
+  "Do you treat animals with kindness?",
+  "Do you recycle and try to reduce waste?",
+  "Have you stood up against discrimination?",
+  "Do you respect people's different beliefs and opinions?",
+  "Do you compliment others sincerely?",
+  "Have you helped someone move or do a difficult task?",
+  "Do you admit when you don't know something?",
+  "Do you turn off lights and conserve resources?",
+  "Have you mentored or coached someone?",
+  "Do you give people second chances?",
+  "Do you tip service workers fairly?",
+  "Have you returned something you found to its owner?",
+  "Do you include people who seem left out?",
+  "Do you avoid interrupting people when they talk?",
+  "Have you cooked or shared food with someone in need?",
+  "Do you celebrate others' successes without jealousy?",
+  "Do you hold the door open for people?",
+  "Have you helped someone find a job or opportunity?",
+  "Do you speak up when you see something wrong?",
+  "Do you respect the environment?",
+  "Have you visited someone who was sick or lonely?",
+  "Do you give credit to others for their work?",
+  "Do you control your temper in difficult situations?",
+  "Have you taught someone a valuable skill?",
+  "Do you return shopping carts to their proper place?",
+  "Do you check in on friends and family regularly?",
+  "Have you helped someone who couldn't repay you?",
+  "Do you respect other people's time?",
+  "Do you avoid making fun of others?",
+  "Have you given someone a genuine compliment today?",
+  "Do you try to understand before judging?",
+  "Do you maintain confidentiality when asked?",
+  "Have you helped resolve a conflict peacefully?",
+  "Do you express appreciation to your loved ones?",
+  "Do you avoid littering?",
+  "Have you helped an elderly person with something?",
+  "Do you encourage others to pursue their dreams?",
+  "Do you respect people regardless of their background?",
+  "Have you made someone laugh when they were sad?",
+  "Do you follow through on your commitments?",
+  "Do you give others the benefit of the doubt?",
+  "Have you shared your knowledge or skills freely?",
+  "Do you practice active listening?",
+  "Do you support local businesses and communities?",
+  "Have you helped someone carry heavy items?",
+  "Do you treat everyone equally regardless of their status?",
+  "Do you show patience with people who are struggling?",
+  "Have you offered your seat to someone who needed it?",
+  "Do you respect people's privacy?",
+  "Do you acknowledge your privileges and advantages?",
+  "Have you helped someone learn from their mistakes?",
+  "Do you avoid judging people by their appearance?",
+  "Do you show empathy toward others' feelings?",
+  "Have you defended someone who wasn't there to defend themselves?",
+  "Do you try to make amends when you hurt someone?",
+  "Do you respect other people's property?",
+  "Have you shared resources with those who have less?",
+  "Do you avoid manipulating others for personal gain?",
+  "Do you give honest feedback when asked?",
+  "Have you helped someone overcome a fear or challenge?",
+  "Do you respect consent in all situations?",
+  "Do you avoid spreading negativity?",
+  "Have you helped someone find their lost pet or item?",
+  "Do you thank people who help you?",
+  "Do you try to learn from different perspectives?",
+  "Have you made sacrifices for someone else's benefit?",
+  "Do you respect workplace boundaries and ethics?",
+  "Do you avoid taking advantage of people?",
+  "Have you helped someone feel included and valued?",
+  "Do you practice what you preach?",
+  "Do you show kindness even when no one is watching?",
+  "Have you helped someone in an emergency?",
+  "Do you avoid wasting food?",
+  "Do you respect people's emotional boundaries?",
+  "Have you stood by someone when others abandoned them?",
+  "Do you try to reduce your carbon footprint?",
+  "Do you avoid pressuring others into uncomfortable situations?",
+  "Have you helped someone improve their life?",
+  "Do you treat your family with love and respect?",
+  "Do you vote and participate in your community?",
+  "Have you helped a child learn or grow?",
+  "Do you practice self-reflection and personal growth?"
+];
+
+export default function GoodPersonQuiz() {
+  const [current, setCurrent] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [showResults, setShowResults] = useState(false);
+
+  const handleAnswer = (answer) => {
+    const newAnswers = { ...answers, [current]: answer };
+    setAnswers(newAnswers);
+    
+    if (current < questions.length - 1) {
+      setCurrent(current + 1);
+    } else {
+      setShowResults(true);
+    }
+  };
+
+  const restart = () => {
+    setCurrent(0);
+    setAnswers({});
+    setShowResults(false);
+  };
+
+  const yesCount = Object.values(answers).filter(a => a === 'yes').length;
+  const percentage = Math.round((yesCount / questions.length) * 100);
+
+  const getResult = () => {
+    if (percentage >= 90) return { title: "Exceptional Human", message: "You consistently demonstrate remarkable kindness and integrity. You're making the world genuinely better!", color: "text-green-600" };
+    if (percentage >= 75) return { title: "Very Good Person", message: "You show strong moral character and regularly help others. Keep up the great work!", color: "text-green-500" };
+    if (percentage >= 60) return { title: "Good Person", message: "You have a solid moral foundation and care about doing right. There's always room to grow!", color: "text-blue-600" };
+    if (percentage >= 45) return { title: "Room for Growth", message: "You have good qualities, but could focus more on kindness and consideration for others.", color: "text-yellow-600" };
+    return { title: "Time to Reflect", message: "Consider how your actions affect others. Small changes can make a big difference!", color: "text-orange-600" };
+  };
+
+  if (showResults) {
+    const result = getResult();
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 p-4 flex items-center justify-center">
+        <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl p-8">
+          <div className="text-center">
+            <Heart className="w-20 h-20 mx-auto mb-4 text-pink-500" />
+            <h1 className="text-4xl font-bold mb-2">Your Results</h1>
+            <div className="my-8">
+              <div className="text-7xl font-bold text-purple-600 mb-2">{percentage}%</div>
+              <div className={`text-2xl font-semibold mb-4 ${result.color}`}>{result.title}</div>
+              <p className="text-gray-600 text-lg mb-6">{result.message}</p>
+              <div className="bg-gray-100 rounded-lg p-4 mb-6">
+                <p className="text-sm text-gray-700">
+                  You answered <span className="font-bold text-green-600">{yesCount} "Yes"</span> out of {questions.length} questions
+                </p>
+              </div>
+              <p className="text-sm text-gray-500 italic">
+                Remember: Being a "good person" is about continuous growth and effort, not perfection. Every small act of kindness matters!
+              </p>
+            </div>
+            <button
+              onClick={restart}
+              className="bg-purple-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-purple-700 transition flex items-center gap-2 mx-auto"
+            >
+              <RotateCcw className="w-5 h-5" />
+              Take Again
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-50 p-4 flex items-center justify-center">
+      <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl p-8">
+        <div className="mb-6">
+          <div className="flex justify-between items-center mb-2">
+            <span className="text-sm font-medium text-gray-600">Question {current + 1} of {questions.length}</span>
+            <span className="text-sm font-medium text-purple-600">{Math.round(((current) / questions.length) * 100)}% Complete</span>
+          </div>
+          <div className="w-full bg-gray-200 rounded-full h-2">
+            <div 
+              className="bg-gradient-to-r from-purple-600 to-pink-600 h-2 rounded-full transition-all duration-300"
+              style={{ width: `${((current) / questions.length) * 100}%` }}
+            ></div>
+          </div>
+        </div>
+
+        <div className="my-12">
+          <h2 className="text-2xl font-bold text-gray-800 mb-8 text-center leading-relaxed">
+            {questions[current]}
+          </h2>
+        </div>
+
+        <div className="flex gap-4 justify-center">
+          <button
+            onClick={() => handleAnswer('yes')}
+            className="flex-1 bg-green-500 hover:bg-green-600 text-white py-4 px-8 rounded-xl font-semibold text-lg transition transform hover:scale-105 flex items-center justify-center gap-2 shadow-lg"
+          >
+            <Check className="w-6 h-6" />
+            Yes
+          </button>
+          <button
+            onClick={() => handleAnswer('no')}
+            className="flex-1 bg-red-500 hover:bg-red-600 text-white py-4 px-8 rounded-xl font-semibold text-lg transition transform hover:scale-105 flex items-center justify-center gap-2 shadow-lg"
+          >
+            <X className="w-6 h-6" />
+            No
+          </button>
+        </div>
+
+        {current > 0 && (
+          <button
+            onClick={() => setCurrent(current - 1)}
+            className="mt-6 text-purple-600 hover:text-purple-700 font-medium text-sm mx-auto block"
+          >
+            ← Previous Question
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
